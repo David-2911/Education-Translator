@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Educational Content Translator</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/tts-enhancements.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>AI-Powered Educational Content Translator</h1>
+        <p>Translate English educational materials into Nigerian languages</p>
+      </header>
+
+      <main>
+        <!-- Translation Mode Tabs -->
+        <div class="translation-tabs">
+          <button id="tab-text" class="tab-btn active">Text Translation</button>
+          <button id="tab-file" class="tab-btn">File Translation</button>
+        </div>
+
+        <!-- Text Translation Panel -->
+        <div id="text-translation-panel" class="translation-panel active">
+          <div class="input-section">
+            <h2>English Content</h2>
+            <textarea
+              id="source-text"
+              placeholder="Enter English educational content here..."
+            ></textarea>
+          </div>
+
+          <div class="controls">
+            <div class="language-selector">
+              <label for="target-language">Translate to:</label>
+              <select id="target-language">
+                <option value="yoruba">Yoruba</option>
+                <option value="hausa">Hausa</option>
+                <option value="igbo">Igbo</option>
+              </select>
+            </div>
+            <button id="translate-btn">Translate</button>
+          </div>
+
+          <div class="output-section">
+            <h2>Translated Content</h2>
+            <div id="target-text" class="translation-result">
+              <p class="placeholder">Translation will appear here...</p>
+            </div>
+
+            <!-- Enhanced Text-to-speech options -->
+            <div class="tts-panel">
+              <h3>Text-to-Speech Options</h3>
+              <div class="tts-options">
+                <div class="tts-option">
+                  <label for="tts-voice-gender">Voice:</label>
+                  <select id="tts-voice-gender">
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                  </select>
+                </div>
+                <div class="tts-option">
+                  <label for="tts-speech-rate">Speed:</label>
+                  <select id="tts-speech-rate">
+                    <option value="slow">Slow</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="fast">Fast</option>
+                  </select>
+                </div>
+                <div class="tts-option">
+                  <label for="tts-engine">Engine:</label>
+                  <select id="tts-engine">
+                    <option value="auto" selected>Auto-select Best</option>
+                    <option value="edge">Microsoft Edge TTS</option>
+                    <option value="enhanced_gtts">Enhanced gTTS</option>
+                    <option value="gtts">Standard gTTS</option>
+                  </select>
+                </div>
+              </div>
+              <div class="tts-controls">
+                <button id="tts-btn" class="action-btn" disabled>
+                  <i class="icon-speaker"></i> Listen (Text-to-Speech)
+                </button>
+                <p id="tts-status" class="tts-status" style="display: none"></p>
+              </div>
+              <audio id="tts-audio" controls style="display: none"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- File Translation Panel -->
+        <div id="file-translation-panel" class="translation-panel">
+          <div class="file-upload-section">
+            <h2>Upload Document</h2>
+            <div class="file-upload-container">
+              <div class="file-upload-box" id="upload-box">
+                <i class="icon-upload"></i>
+                <p>Drag &amp; drop your file here or</p>
+                <label for="file-input" class="file-upload-btn"
+                  >Choose File</label
+                >
+                <input
+                  type="file"
+                  id="file-input"
+                  accept=".pdf,.docx,.doc,.pptx,.ppt,.txt"
+                  style="display: none"
+                />
+              </div>
+              <div
+                class="selected-file"
+                id="selected-file"
+                style="display: none"
+              >
+                <p>Selected file: <span id="filename"></span></p>
+                <button id="change-file-btn">Change</button>
+              </div>
+            </div>
+            <div class="supported-formats">
+              <p>Supported formats: PDF, DOCX, DOC, PPTX, PPT, TXT</p>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="language-selector">
+              <label for="file-target-language">Translate to:</label>
+              <select id="file-target-language">
+                <option value="yoruba">Yoruba</option>
+                <option value="hausa">Hausa</option>
+                <option value="igbo">Igbo</option>
+              </select>
+            </div>
+            <button id="translate-file-btn" disabled>Translate File</button>
+          </div>
+
+          <div class="file-output-section">
+            <h2>Translated Document</h2>
+            <div id="file-translation-status" class="translation-result">
+              <p class="placeholder">
+                Translated document will be available for download...
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <h3>Educational Focus</h3>
+            <p>Specialized for educational materials and academic content</p>
+          </div>
+          <div class="feature">
+            <h3>Nigerian Languages</h3>
+            <p>Support for Yoruba, Hausa, and Igbo languages</p>
+          </div>
+          <div class="feature">
+            <h3>AI-Powered</h3>
+            <p>Leveraging advanced ML models for accurate translations</p>
+          </div>
+          <div class="feature">
+            <h3>Document Translation</h3>
+            <p>Upload and translate PDF, DOCX, and presentation files</p>
+          </div>
+          <div class="feature">
+            <h3>Text-to-Speech</h3>
+            <p>Listen to translated content for learning pronunciation</p>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>&copy; 2025 Educational Content Translator</p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

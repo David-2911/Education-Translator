@@ -1,0 +1,100 @@
+/* TTS Enhancements CSS */
+/* Styles for the Text-to-Speech enhancements */
+
+.tts-panel {
+  margin-top: 20px;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 15px;
+}
+
+.tts-panel h3 {
+  font-size: 1.1rem;
+  color: var(--dark-color);
+  margin-bottom: 12px;
+}
+
+.tts-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.tts-option {
+  display: flex;
+  flex-direction: column;
+  min-width: 100px;
+}
+
+.tts-option label {
+  font-size: 0.85rem;
+  margin-bottom: 3px;
+  color: #666;
+}
+
+.tts-option select {
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background-color: white;
+}
+
+.tts-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.tts-status {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+}
+
+.tts-status.error {
+  color: var(--error-color);
+}
+
+.tts-audio-player {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 30px;
+  outline: none;
+}
+
+#tts-download {
+  margin-top: 8px;
+  padding: 6px 12px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+#tts-download:hover {
+  background-color: #e67e22;
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 768px) {
+  .tts-options {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tts-option {
+    width: 100%;
+  }
+
+  #tts-audio {
+    width: 100%;
+  }
+}
